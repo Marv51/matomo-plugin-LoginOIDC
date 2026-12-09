@@ -1,6 +1,6 @@
 {
     "name": "LoginOIDC",
-    "version": "5.1.0",
+    "version": "5.2.0",
     "description": "Adds support for integrating external authentication services (fork of dominik-th/matomo-plugin-LoginOIDC)",
     "keywords": ["authentication", "login", "oauth", "openid", "connect", "sso"],
     "license": "GPL v3+",
@@ -13,8 +13,8 @@
         }
     ],
     "require": {
-        "piwik": ">=5.0.0-b1,<6.0.0-b1",
-        "php": ">=7.0.0"
+        "piwik": ">=5.0.0-b1,<7.0.0-b1",
+        "php": ">=7.2.5"
     },
     "support": {
         "issues": "https://github.com/Marv51/matomo-plugin-LoginOIDC/issues",

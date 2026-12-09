@@ -14,6 +14,8 @@ OpenID Connect providers only need their domain or issuer URL, see the [FAQ](doc
 
 ## Installation
 
+This plugin works with Matomo 5 and Matomo 6.
+
 The Matomo Marketplace offers the original plugin, not this fork.
 
 Download `LoginOIDC-<version>.zip` from the [releases](https://github.com/Marv51/matomo-plugin-LoginOIDC/releases), extract it into <MATOMO_INSTALLATION>/plugins/ and activate the plugin in the settings.
@@ -21,7 +23,7 @@ To update, replace the `LoginOIDC` folder.
 
 ## Local testing
 
-`dev/` contains a Docker setup with Matomo 5 to test the plugin against your provider, see [dev/README.md](dev/README.md).
+`dev/` contains a Docker setup with Matomo 6 (or 5) to test the plugin against your provider, see [dev/README.md](dev/README.md).
 
 ## Releasing
 

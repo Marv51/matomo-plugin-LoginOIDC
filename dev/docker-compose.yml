@@ -1,6 +1,7 @@
-# Local test environment for the LoginOIDC plugin: Matomo 5 + MariaDB.
+# Local test environment for the LoginOIDC plugin: Matomo + MariaDB.
 # Use ./setup.sh to start it, it also installs Matomo and configures the plugin.
-name: loginoidc-dev
+# MATOMO_VERSION (5 or 6) selects the Matomo major version, each one keeps its own data.
+name: loginoidc-dev-matomo${MATOMO_VERSION:-6}
 
 services:
   db:
@@ -18,7 +19,7 @@ services:
       retries: 30
 
   matomo:
-    image: matomo:5-apache
+    image: matomo:${MATOMO_VERSION:-6}-apache
     depends_on:
       db:
         condition: service_healthy

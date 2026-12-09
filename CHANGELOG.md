@@ -1,5 +1,12 @@
 ## Changelog
 
+### 5.2.0
+* Compatible with Matomo 6. The same release keeps working with Matomo 5.
+* Fix PHP 8.4 deprecation warnings about implicitly nullable parameters.
+* Fix PHP warnings during sign-up and on the security settings of users that are not linked.
+* The OpenID Connect section in *Personal → Security* is shown as a card again, like the other sections.
+* The local test environment (`dev/`) uses Matomo 6 by default, set `MATOMO_VERSION=5` to test with Matomo 5.
+
 ### 5.1.0
 * First release of this fork of [dominik-th/matomo-plugin-LoginOIDC](https://github.com/dominik-th/matomo-plugin-LoginOIDC). Homepage and support links now point to the fork.
 * Security: Skipping password confirmations now requires a successful sign-in as the same user via LoginOIDC within the last 30 minutes. Previously any completed OAuth round trip disabled them for the rest of the session.

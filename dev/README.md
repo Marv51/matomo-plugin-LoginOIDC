@@ -1,7 +1,8 @@
 # Local test environment
 
-Matomo 5 + MariaDB in Docker, with this plugin mounted read-only and configured
-against a real OpenID Connect provider.
+Matomo + MariaDB in Docker, with this plugin mounted read-only and configured
+against a real OpenID Connect provider. `MATOMO_VERSION` in `.env` selects Matomo 6
+(default) or 5, each version keeps its own containers and data.
 
 ```bash
 cp dev/.env.example dev/.env   # fill in issuer, client id and secret

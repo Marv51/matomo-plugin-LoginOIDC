@@ -8,10 +8,19 @@ permissions:
 jobs:
   ci:
     strategy:
+      fail-fast: false
       matrix:
         operating-system: [ubuntu-latest]
-        php: ['7.4', '8.1']
-        matomo: ['5.x-dev']
+        include:
+          - matomo: '5.x-dev'
+            php: '7.4'
+          - matomo: '5.x-dev'
+            php: '8.1'
+          # Matomo 6 requires PHP 8.1
+          - matomo: '6.x-dev'
+            php: '8.1'
+          - matomo: '6.x-dev'
+            php: '8.4'
     runs-on: ${{ matrix.operating-system }}
     services:
       db:

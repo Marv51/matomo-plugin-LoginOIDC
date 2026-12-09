@@ -19,6 +19,7 @@ use Piwik\Db;
 use Piwik\Log;
 use Piwik\Nonce;
 use Piwik\Piwik;
+use Piwik\Plugins\Login\PasswordVerifier;
 use Piwik\Plugins\UsersManager\API as UsersManagerAPI;
 use Piwik\Plugins\UsersManager\Model;
 use Piwik\Request;
@@ -75,10 +76,10 @@ class Controller extends \Piwik\Plugin\Controller
     /**
      * Constructor.
      *
-     * @param Auth                $auth
-     * @param SessionInitializer  $sessionInitializer
+     * @param Auth|null                $auth
+     * @param SessionInitializer|null  $sessionInitializer
      */
-    public function __construct(Auth $auth = null, SessionInitializer $sessionInitializer = null)
+    public function __construct(?Auth $auth = null, ?SessionInitializer $sessionInitializer = null)
     {
         parent::__construct();
 
@@ -92,10 +93,7 @@ class Controller extends \Piwik\Plugin\Controller
         }
         $this->sessionInitializer = $sessionInitializer;
 
-        if (empty($passwordVerify)) {
-            $passwordVerify = StaticContainer::get("Piwik\Plugins\Login\PasswordVerifier");
-        }
-        $this->passwordVerify = $passwordVerify;
+        $this->passwordVerify = StaticContainer::get(PasswordVerifier::class);
     }
 
     /**
@@ -108,7 +106,7 @@ class Controller extends \Piwik\Plugin\Controller
         $providerUser = $this->getProviderUser("oidc");
         return $this->renderTemplate("userSettings", array(
             "isLinked" => !empty($providerUser),
-            "remoteUserId" => $providerUser["provider_user"],
+            "remoteUserId" => empty($providerUser) ? null : $providerUser["provider_user"],
             "nonce" => Nonce::getNonce(self::OIDC_NONCE)
         ));
     }
@@ -418,10 +416,10 @@ class Controller extends \Piwik\Plugin\Controller
      * Create a link between the remote user and the currently signed in user.
      *
      * @param  string  $providerUserId
-     * @param  string  $matomoUserLogin Override the local user if non-null
+     * @param  string|null  $matomoUserLogin Override the local user if non-null
      * @return void
      */
-    private function linkAccount(string $providerUserId, string $matomoUserLogin = null)
+    private function linkAccount(string $providerUserId, ?string $matomoUserLogin = null)
     {
         if ($matomoUserLogin === null) {
             $matomoUserLogin = Piwik::getCurrentUserLogin();
@@ -447,12 +445,12 @@ class Controller extends \Piwik\Plugin\Controller
      *
      * @param  SystemSettings  $settings
      * @param  string          $providerUserId   Remote user id
-     * @param  string          $matomoUserLogin  Users email address, will be used as username as well
+     * @param  string|null     $matomoUserLogin  Users email address, will be used as username as well
      * @param  bool            $isEmailVerified  Whether the remote service confirmed the email address
      * @param  string|null     $idToken          Id token returned by the token endpoint
      * @return void
      */
-    private function signupUser($settings, string $providerUserId, string $matomoUserLogin = null, bool $isEmailVerified = false, ?string $idToken = null)
+    private function signupUser($settings, string $providerUserId, ?string $matomoUserLogin = null, bool $isEmailVerified = false, ?string $idToken = null)
     {
         // only sign up user if setting is enabled
         if ($settings->allowSignup->getValue()) {
@@ -476,7 +474,7 @@ class Controller extends \Piwik\Plugin\Controller
             }
 
             // set an invalid pre-hashed password, to block the user from logging in by password
-            Access::getInstance()->doAsSuperUser(function () use ($matomoUserLogin, $result) {
+            Access::getInstance()->doAsSuperUser(function () use ($matomoUserLogin) {
                 UsersManagerApi::getInstance()->addUser($matomoUserLogin,
                                                         "(disallow password login)",
                                                         $matomoUserLogin,

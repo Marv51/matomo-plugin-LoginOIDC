@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts Matomo 5 with this plugin, installs Matomo on first run and
+# Starts Matomo (5 or 6, see MATOMO_VERSION) with this plugin, installs Matomo on first run and
 # configures the plugin against the OIDC provider from .env.
 set -euo pipefail
 cd "$(dirname "$0")"

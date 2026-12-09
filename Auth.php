@@ -64,7 +64,9 @@ class Auth extends \Piwik\Plugins\Login\Auth
         $isSuperUser = (int) $user['superuser_access'];
         $code = $isSuperUser ? AuthResult::SUCCESS_SUPERUSER_AUTH_CODE : AuthResult::SUCCESS;
 
-        return new AuthResult($code, $user['login'], $this->token_auth);
+        // A sign-in via the remote service carries no token scope (Matomo 6). Declaring it saves Matomo from
+        // looking up the randomly generated token, Matomo 5 ignores the additional argument.
+        return new AuthResult($code, $user['login'], $this->token_auth, ['token_access_level' => null]);
     }
 
     /**
